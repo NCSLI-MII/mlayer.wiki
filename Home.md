@@ -23,21 +23,38 @@ Add these lines to `_includes/head.html`
    <script type="text/javascript" async src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 {% endif %}
 ```
-Create a file named `mathjax.html` in the `_include` directory as follows (from part 3 in [tutorial](https://jojozhuang.github.io/tutorial/jekyll-math-symbols-with-mathjax/)):
+Create a file named `mathjax.html` in the `_include` directory as follows (from part 3 in [tutorial](https://jojozhuang.github.io/tutorial/jekyll-math-symbols-with-mathjax/)). (Note the inclusion of STIX fonts enables the `\\llbracket`) and `\\rrbracket` symbol definitions. The `xr`, `as`, `dm` and `va` macros are used for M-layer notation.)
 ```
 <script type="text/x-mathjax-config">
   MathJax.Hub.Config({
+    "HTML-CSS": {
+      preferredFont: "STIX"
+    },
     TeX: {
       equationNumbers: {
         autoNumber: "AMS"
+      },
+      Augment: {
+          Definitions: {
+            delimiter: { 
+                '\\llbracket': '27E6', 
+                '\\rrbracket': '27E7' 
+            }
+          }
+      },
+      Macros: {
+        xr : ['{ \\llbracket #1 \\rrbracket }', 1],
+        as : ['{ \\langle #1 \\rangle }', 1],
+        dm : ['{ [ #1 ] }', 1],
+        va : ['{ \\{ #1 \\} }', 1]
       }
     },
     tex2jax: {
       inlineMath: [ ['$','$'], ['\\(', '\\)'] ],
-      displayMath: [ ['$$','$$'] ],
+      displayMath: [ ['$$','$$'], ['\\[', '\\]'] ],
       processEscapes: true,
     }
-   });
+  });
 </script>
 <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 ```
@@ -66,7 +83,7 @@ usemathjax: true
 
 Note the following:
 * The inline formula is between `$ ... $`.
-* The display formula is between `$$ ... $$`.
+* The display formula is between `$$ ... $$` or `\[` and `\]` (however, `$$` is fickle and both forms seem to need a leading escape `\`).
 * You can use the math envrionment directly, for example, `\begin{equation}...\end{equation}` or `\begin{align}...\end{align}`.
 * Whenever in the inline math or display math, the star character `*` must be escaped.
 * In the multi-lines display math, the line break symbol double-backslash `\\` should be escaped, i.e., use four backslash `\\\\`.
