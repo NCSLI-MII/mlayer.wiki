@@ -1,4 +1,4 @@
-### Math support
+### Setting up math support
 In `_config.yml`, add the following lines ([from](http://webdocs.cs.ualberta.ca/~zichen2/blog/coding/setup/2019/02/17/how-to-add-mathjax-support-to-jekyll.html))
 ```
 # Build settings
