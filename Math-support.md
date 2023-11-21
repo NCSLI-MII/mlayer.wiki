@@ -7,39 +7,34 @@ markdown: kramdown
 Create a file named `mathjax.html` in the `_include` directory as follows (from part 3 in [tutorial](https://jojozhuang.github.io/tutorial/jekyll-math-symbols-with-mathjax/)). (Note the inclusion of STIX fonts enables the `\\llbracket`) and `\\rrbracket` symbol definitions. The `xr`, `as`, `dm` and `va` macros are used for M-layer notation. This requires the older MathJax 2.)
 ```
 <script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    "HTML-CSS": {
-      preferredFont: "STIX"
-    },
-    TeX: {
-      equationNumbers: {
-        autoNumber: "AMS"
-      },
-      Augment: {
-          Definitions: {
-            delimiter: { 
-                '\\llbracket': '27E6', 
-                '\\rrbracket': '27E7' 
-            }
-          }
-      },
-      Macros: {
-        xr : ['{ \\llbracket #1 \\rrbracket }', 1],
-        as : ['{ \\langle #1 \\rangle }', 1],
-        dm : ['{ [ #1 ] }', 1],
-        va : ['{ \\{ #1 \\} }', 1]
+MathJax.Hub.Config({
+  "HTML-CSS": { fonts: ['STIX-Web'] },
+  SVG: {font: 'STIX-Web'},
+  TeX: {
+    equationNumbers: {autoNumber: "AMS"},
+    Augment: {
+      Definitions: {
+        delimiter: {
+            '\\llbracket': '27E6',
+            '\\rrbracket': '27E7'         
+        }
       }
     },
-    tex2jax: {
-      inlineMath: [ ['$','$'], ['\\(', '\\)'] ],
-      displayMath: [ ['$$','$$'], ['\\[', '\\]'] ],
-      processEscapes: true,
+    Macros: {
+      xr : ['{ \\llbracket #1 \\rrbracket }', 1],
+      as : ['{ \\langle #1 \\rangle }', 1],
+      dm : ['{ [ #1 ] }', 1],
+      va : ['{ \\{ #1 \\} }', 1]
     }
-  });
+  },
+  tex2jax: {
+    inlineMath: [ ['$','$'], ['\\(', '\\)'] ],
+    displayMath: [ ['$$','$$'], ['\\[', '\\]'] ],
+    processEscapes: true,
+  }
+});
 </script>
-<script type="text/javascript" async 
-    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
+<script type="text/javascript" async src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 ```
 Update file `_include/head.html`, include the above template file.
 ```
@@ -66,7 +61,7 @@ usemathjax: true
 
 Note the following:
 * The inline formula is between `$ ... $`.
-* The display formula is between `$$ ... $$` or `\[` and `\]`. However, a leading escape `\` seems necessary in markdown for  `$$` and `\[`. Further, `$$` is fickle and I find `\\[` more reliable.
+* The display formula is between `$$ ... $$` or `\[` and `\]`. However, a leading escape `\` seems necessary in markdown for  `\[`. 
 * You can use the math envrionment directly, for example, `\begin{equation}...\end{equation}` or `\begin{align}...\end{align}`.
 * Whenever in the inline math or display math, the star character `*` must be escaped.
 * In the multi-lines display math, the line break symbol double-backslash `\\` should be escaped, i.e., use four backslash `\\\\`.
