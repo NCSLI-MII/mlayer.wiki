@@ -4,7 +4,9 @@ In `_config.yml`, add the following lines ([from](http://webdocs.cs.ualberta.ca/
 # Build settings
 markdown: kramdown
 ```
-Create a file named `mathjax.html` in the `_include` directory as follows (from part 3 in [tutorial](https://jojozhuang.github.io/tutorial/jekyll-math-symbols-with-mathjax/)). (Note the inclusion of STIX fonts enables the `\\llbracket`) and `\\rrbracket` symbol definitions. The `xr`, `as`, `dm` and `va` macros are used for M-layer notation. This requires the older MathJax 2.)
+Create a file named `mathjax.html` in the `_include` directory as follows (from part 3 in [tutorial](https://jojozhuang.github.io/tutorial/jekyll-math-symbols-with-mathjax/)). (Note the inclusion of STIX fonts enables the `\\llbracket`) and `\\rrbracket` symbol definitions. This is using the older MathJax 2, because MathJax v3 does not support the fonts. However, v4 will do so but is still in [beta phase](https://stackoverflow.com/questions/42768389/double-brackets-in-mathjax/42774146?noredirect=1#comment136650742_42774146) .)
+
+The `xr`, `as`, `dm` and `va` macros are used for M-layer notation. 
 ```
 <script type="text/x-mathjax-config">
 MathJax.Hub.Config({
